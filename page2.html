@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Story Has No Ending — Marker ❤️ Enora</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f6d58b;--rose:#ff6688;--wine:#260611;--cream:#fff0df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#761c36 0,#2b0715 42%,#100309 100%);color:var(--cream);font-family:'Noto Nastaliq Urdu',serif;overflow-x:hidden}
+header{position:sticky;top:0;z-index:10;background:#16040deF;border-bottom:1px solid #dba94f88;backdrop-filter:blur(12px);padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font:italic 25px 'Playfair Display',serif;color:var(--gold);white-space:nowrap}.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.nav a,.page{color:#ffe9ba;text-decoration:none;border:1px solid #b77c43;border-radius:30px;padding:7px 13px;font:14px 'Playfair Display',serif}.page{white-space:nowrap}
+main{width:min(1100px,94%);margin:auto;padding:26px 0 45px}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding:28px 0 36px}
+.couple{min-height:300px;border-radius:28px;border:1px solid #e4b45d88;background:radial-gradient(circle at 50% 45%,#a32d4c 0,#4b1026 44%,#19050e 100%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 0 35px #ff557733}
+.couple:before{content:'♥';font-size:190px;color:#ffb2c288;text-shadow:0 0 35px #ff5577;animation:heartbeat 2s infinite}.couple:after{content:'M  ♥  E';position:absolute;bottom:28px;font:italic 28px 'Playfair Display',serif;color:var(--gold)}
+.heroText{text-align:center}.eyebrow{color:var(--rose);font-size:16px}.hero h1{font:italic clamp(38px,6vw,65px) 'Playfair Display',serif;color:var(--gold);margin:8px 0;text-shadow:0 0 25px #ffbf6b66}.hero p{font-size:20px;line-height:2;color:#ffe4d8;margin:8px 0}
+.quote{border:1px solid #d9a44f;border-radius:20px;background:#210611cc;padding:20px;font-size:20px;line-height:2;box-shadow:0 0 25px #ff607022}
+.section{margin:22px 0;padding:26px;border:1px solid #d6a34f99;border-radius:24px;background:linear-gradient(145deg,#4a1025dd,#17040deF);box-shadow:0 10px 30px #0005}
+.section h2{margin:0 0 12px;color:var(--gold);font-weight:500;font-size:30px;text-align:center}.section .intro{text-align:center;color:#ffd4dc;margin:0 0 20px;font-size:17px}
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.memory{background:#fff1dc;color:#4b1b27;border-radius:9px;padding:10px 10px 17px;transform:rotate(var(--r));box-shadow:0 8px 18px #0008;text-align:center}.memory .photo{height:125px;border-radius:5px;background:linear-gradient(145deg,#f6c3b2,#9e4560 55%,#391024);display:grid;place-items:center;font-size:42px;color:#fff3df}.memory b{display:block;margin-top:10px;font:italic 16px 'Playfair Display',serif}
+.promises{display:grid;grid-template-columns:1fr 1fr;gap:10px}.promise{border:1px solid #d9a34f55;background:#20061099;border-radius:13px;padding:12px 15px;display:flex;gap:10px;align-items:center;font-size:17px}.promise span{color:#ff708b;font-size:20px}
+.question{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:22px}.envelope{margin:auto;width:210px;height:145px;position:relative;cursor:pointer;filter:drop-shadow(0 0 22px #ffcf6a77);animation:float 3s ease-in-out infinite}.env{position:absolute;inset:0;background:linear-gradient(135deg,#f4c66e,#9b551e);border:2px solid #ffe7a6;border-radius:9px}.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:105px solid transparent;border-right:105px solid transparent;border-top:78px solid #ffe2a0;filter:drop-shadow(0 3px 2px #71380d)}.seal{position:absolute;left:83px;top:55px;color:#9c1636;font-size:40px;z-index:2;text-shadow:0 1px #ffe3a0}
+.reveal{display:none;text-align:center;border:1px dashed var(--gold);border-radius:16px;padding:18px;margin-top:18px;font-size:20px;line-height:2;color:#ffe6ad}.reveal.show{display:block;animation:appear .7s ease}
+.btn{display:inline-block;border:1px solid #ffe2a0;border-radius:30px;padding:11px 23px;background:linear-gradient(120deg,#ff9ab0,#c61e4c);color:white;text-decoration:none;font:16px 'Playfair Display',serif;box-shadow:0 0 18px #ff4c7a66;cursor:pointer}.actions{text-align:center;margin-top:20px}.back{background:transparent;color:var(--gold);margin:8px}
+footer{text-align:center;color:#dfb9bd;padding:22px 10px;border-top:1px solid #dba94f66;font-size:16px}
+.petal{position:fixed;top:-30px;color:#ff7895;pointer-events:none;z-index:20;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(520deg);opacity:0}}@keyframes heartbeat{50%{transform:scale(1.08)}}@keyframes float{50%{transform:translateY(-10px)}}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:720px){header{flex-wrap:wrap;justify-content:center}.hero{grid-template-columns:1fr}.couple{min-height:210px;order:2}.memories{grid-template-columns:1fr}.memory{transform:none;display:flex;align-items:center;gap:14px;text-align:right}.memory .photo{width:105px;height:90px;flex-shrink:0}.promises{grid-template-columns:1fr}.question{grid-template-columns:1fr}.section{padding:20px 15px}.heroText{padding:10px}}
+</style></head>
+<body>
+<header><div class="logo">Marker <span style="color:#ff6487">♥</span> Enora</div><nav class="nav"><a href="index.html">⌂ Home</a><a href="#story">♥ Our Story</a><a href="#memories">Memories</a><a href="#promises">Promises</a></nav><div class="page">Page 2 of 2 ❤️</div></header>
+<main>
+<section class="hero" id="story"><div class="couple" aria-label="A glowing heart for Marker and Enora"></div><div class="heroText"><div class="eyebrow">ایک کہانی، دو دل، ایک خوبصورت احساس</div><h1>Our Love Story</h1><p>“Ek Kahani Jo Sirf Do Dil Jantay Hain...”</p><div class="quote">نہ کوئی بیچ میں آئے، نہ کوئی ہمیں جدا کر سکے...<br>یہ محبت ہمیشہ، ہر دن، ہر وقت صرف تم اور میں۔ ❤️</div></div></section>
+<section class="section" id="memories"><h2>Our Beautiful Memories ❤️</h2><p class="intro">کچھ لمحے تصویروں میں نہیں، دل میں محفوظ ہوتے ہیں۔</p><div class="memories">
+<div class="memory" style="--r:-2deg"><div class="photo">💌</div><b>Our First Chat ❤️</b></div>
+<div class="memory" style="--r:2deg"><div class="photo">🌙</div><b>Our Special Moments</b></div>
+<div class="memory" style="--r:-1deg"><div class="photo">🌹</div><b>Always Together ❤️</b></div>
+</div></section>
+<section class="section" id="promises"><h2>Seven Promises ❤️</h2><p class="intro">سات خوبصورت وعدے، جو ہمیشہ یاد رہیں گے۔</p><div class="promises">
+<div class="promise"><span>♥</span> ہمیشہ تمہاری عزت اور قدر کروں گا۔</div><div class="promise"><span>♥</span> تمہاری بات سنوں گا اور سمجھنے کی کوشش کروں گا۔</div>
+<div class="promise"><span>♥</span> خوشی کے لمحوں میں تمہارے ساتھ خوش رہوں گا۔</div><div class="promise"><span>♥</span> مشکل وقت میں تمہارا حوصلہ بننے کی کوشش کروں گا۔</div>
+<div class="promise"><span>♥</span> تمہارے خوابوں اور کامیابیوں کی حوصلہ افزائی کروں گا۔</div><div class="promise"><span>♥</span> ہمیشہ سچائی اور اعتماد کو اہمیت دوں گا۔</div>
+<div class="promise"><span>♥</span> ہر دن اس رشتے کو محبت اور احترام سے سنواروں گا۔</div></div></section>
+<section class="section"><h2>One Special Surprise 💖</h2><p class="intro">Enora، تمہارے لیے ایک چھوٹا سا پیغام...</p><div class="question"><div class="envelope" id="openEnvelope" role="button" tabindex="0" aria-label="Open the golden envelope"><div class="env"></div><div class="flap"></div><div class="seal">♥</div></div><div style="text-align:center"><div style="font:italic 30px 'Playfair Display',serif;color:var(--gold)">Enora...</div><p style="font-size:22px;line-height:2">کیا تم میری کہانی کا ہمیشہ ایک خوبصورت حصہ رہو گی؟</p><button class="btn" id="revealBtn">Open My Message ❤️</button></div></div><div class="reveal" id="reveal">میری خواہش ہے کہ ہماری کہانی میں احترام، اعتماد، ہنسی اور محبت ہمیشہ زندہ رہیں۔<br><strong style="color:#ffd887">Our Story Has No Ending... ❤️</strong><br>ہمیشہ تمہارا، Marker</div></section>
+<div class="actions"><a class="btn back" href="index.html">← Back To My Love</a><button class="btn" id="musicBtn">♪ Play Soft Melody</button></div>
+</main><footer>✦ A Love Story By Marker ❤️ <br><span style="font:italic 22px 'Playfair Display',serif;color:var(--gold)">Our Story Has No Ending... ♥</span></footer>
+<script>
+function petal(){const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'♥':'✿';p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*17)+'px';p.style.animationDuration=(6+Math.random()*7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),14000)}setInterval(petal,550);
+const reveal=()=>document.getElementById('reveal').classList.add('show');document.getElementById('revealBtn').addEventListener('click',reveal);document.getElementById('openEnvelope').addEventListener('click',reveal);document.getElementById('openEnvelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
+let audio=null;document.getElementById('musicBtn').addEventListener('click',()=>{const b=document.getElementById('musicBtn');if(audio){audio.gain.gain.setTargetAtTime(0,audio.ctx.currentTime,.15);audio.ctx.close();audio=null;b.textContent='♪ Play Soft Melody';return}const c=new(window.AudioContext||window.webkitAudioContext)(),g=c.createGain();g.gain.value=.018;g.connect(c.destination);[261.63,329.63,392,329.63,293.66,349.23].forEach((f,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start(c.currentTime+i*.3);o.stop(c.currentTime+i*.3+.28)});audio={ctx:c,gain:g};b.textContent='♪ Stop Melody'});
+</script></body></html>
