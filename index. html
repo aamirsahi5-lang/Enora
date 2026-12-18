@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17090e">
+<title>A Love Letter For Enora ❤️</title>
+<style>
+:root{--wine:#5d1428;--rose:#d99aa8;--gold:#d9b875;--cream:#fff5e9;--ink:#321a20}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#51202d 0,#1c0c13 46%,#10070b 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#f3d8b5 1px,transparent 1px);background-size:37px 37px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.glow{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(100px);opacity:.17;pointer-events:none;background:#b84d68;top:15%;left:-150px}
+.glow.two{left:auto;right:-170px;top:55%;background:#b78a4a}
+main{width:min(760px,92%);margin:auto;padding:52px 0 70px;position:relative}
+.eyebrow{text-transform:uppercase;letter-spacing:.28em;color:var(--gold);font:11px Arial,sans-serif;text-align:center}
+h1{text-align:center;font-weight:normal;font-size:clamp(38px,8vw,68px);line-height:1.06;margin:17px 0 12px;color:#fff0dc;text-shadow:0 5px 35px #d99aa833}
+.subtitle{text-align:center;color:#d9b9b8;font-style:italic;font-size:17px;margin:0 0 34px}
+.ornament{text-align:center;color:var(--gold);letter-spacing:.6em;margin:20px 0}
+.envelope-wrap{display:grid;place-items:center;margin:30px auto 22px;perspective:1000px}
+.envelope{width:min(340px,84vw);height:220px;position:relative;cursor:pointer;border:1px solid #bd9860;background:linear-gradient(145deg,#6f1c32,#35101d);box-shadow:0 22px 65px #0009;border-radius:5px;transition:transform .7s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#9b5c61 50%,transparent 50.8%),linear-gradient(-32deg,transparent 49.5%,#9b5c61 50%,transparent 50.8%);opacity:.65}
+.flap{position:absolute;inset:0 0 auto;height:58%;background:linear-gradient(150deg,#8b3045,#58172c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:3;border-top:1px solid #d6ae70}
+.seal{position:absolute;z-index:4;left:50%;top:51%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f0d69b,#a87938 70%);color:#5b1b2b;font-size:25px;box-shadow:0 4px 18px #0008;transition:opacity .4s}
+.envelope-label{position:absolute;bottom:24px;width:100%;text-align:center;letter-spacing:.15em;text-transform:uppercase;font:11px Arial,sans-serif;color:#f4dcb5}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.open{transform:translateY(6px)}
+.hint{text-align:center;color:#cdaeb1;font:12px Arial,sans-serif;letter-spacing:.08em;margin-bottom:35px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 35px}
+button{border:1px solid #b99561;color:#f8e9d2;background:#4b1828;border-radius:30px;padding:12px 19px;font:12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;transition:.25s}
+button:hover{background:#70263b;transform:translateY(-2px)}
+button.secondary{background:transparent;border-color:#76515a;color:#e5c9c7}
+.letter{display:none;background:linear-gradient(145deg,#fff8ed,#f1dfca);color:var(--ink);padding:clamp(25px,6vw,54px);border-radius:4px;box-shadow:0 24px 80px #0008;position:relative;overflow:hidden}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #c6a875;pointer-events:none}
+.letter.show{display:block;animation:rise 1s both}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.letter h2{text-align:center;color:#76243a;font-size:clamp(27px,5vw,38px);font-weight:normal;margin:5px 0 5px}
+.letter .dedication{text-align:center;color:#9a6a54;font-style:italic;margin:0 0 28px}
+.letter p{font-size:17px;line-height:1.9;margin:0 0 19px;position:relative}
+.letter p.lead{font-size:19px;color:#72263b;font-style:italic}
+.letter .sign{text-align:right;color:#76243a;font-style:italic;font-size:20px;margin-top:28px}
+.heartline{text-align:center;color:#a74b5f;font-size:22px;letter-spacing:.5em;margin:25px 0}
+footer{text-align:center;color:#a9898b;font:11px Arial,sans-serif;letter-spacing:.16em;margin-top:40px}
+.petal{position:fixed;top:-30px;z-index:10;pointer-events:none;color:#d98b9b;animation:fall linear forwards;text-shadow:0 0 12px #e8a6b3}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(680deg);opacity:.1}}
+@media(max-width:520px){main{padding-top:35px}.letter p{font-size:16px;line-height:1.85}.envelope{height:195px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="glow two"></div>
+<main>
+  <div class="eyebrow">A message from the heart</div>
+  <h1>A Love Letter<br>For Enora <span style="color:#d99aa8">♥</span></h1>
+  <p class="subtitle">Some feelings grow more beautiful with every passing day.</p>
+  <div class="ornament">✦ &nbsp; ❧ &nbsp; ✦</div>
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the love letter">
+      <div class="flap"></div><div class="seal">♥</div>
+      <div class="envelope-label">To Enora, with all my love</div>
+    </div>
+  </div>
+  <div class="hint" id="hint">TAP THE ENVELOPE TO OPEN YOUR LETTER</div>
+  <div class="controls">
+    <button id="openBtn">OPEN MY LETTER ♥</button>
+    <button class="secondary" id="musicBtn">♫ PLAY SOFT MUSIC</button>
+  </div>
+  <article class="letter" id="letter">
+    <h2>My Dearest Enora,</h2>
+    <p class="dedication">A little piece of my heart, written just for you.</p>
+    <p class="lead">I love you so much — with a love that keeps growing, day after day.</p>
+    <p>I don't know if words will ever be enough to explain what I feel for you. But one thing I know for certain is that the place you hold in my heart becomes deeper and more special with every passing day.</p>
+    <p>Isn't it strange and beautiful? As time passes, many things begin to feel ordinary. Moments fade, feelings change, and the excitement of yesterday can become a memory. But something different is happening in my heart. The more time passes, the more I find myself falling for you. Your presence feels more precious, your words feel sweeter, and even the thought of you brings a little more warmth into my day.</p>
+    <p>Maybe this is what true love feels like: not simply loving someone once, but finding new reasons to cherish them as each day unfolds.</p>
+    <p>I don't love you only because you are part of my life. I love the way your presence gives ordinary moments a special meaning. Happiness is not just about smiling anymore; it is also about seeing you happy. Peace is not just silence; sometimes, it is simply talking to you and feeling that everything is a little lighter.</p>
+    <p>You are not just a beautiful feeling to me. You are someone I want beside me in the moments that make life beautiful — in the little celebrations, the quiet evenings, the unexpected laughter, and the memories we have yet to create.</p>
+    <div class="heartline">♥ &nbsp; ♥ &nbsp; ♥</div>
+    <p>I don't want to share only the easy days with you. I hope that when life is kind, we celebrate together, and when the road becomes difficult, we become each other's strength. If circumstances ever challenge us, I want us to stand beside one another rather than turn against each other. To me, love is not only about beautiful words; it is also about patience, respect, understanding, and choosing kindness even on difficult days.</p>
+    <p>I know I will not always get everything right. There may be moments when I misunderstand something, when my words are not perfect, or when we see things differently. But I hope we always remember that what we share is more important than a moment of pride. I want us to listen, to understand, to forgive, and to keep treating each other with care.</p>
+    <p>I don't want to imagine only today with you. I want to imagine the tomorrows too — the days when we look back at our old conversations and smile, when we celebrate tiny victories, and when we realise how many chapters we have written together. I hope that as seasons change and life takes us through new chapters, our love keeps its warmth.</p>
+    <p>There is something else I want you to know. You may not realise how much your smallest gestures mean to me. A thoughtful message, a kind word, a moment when you remember me without being asked — these things are never small to my heart. Sometimes the simplest gestures carry the greatest happiness.</p>
+    <p>I don't want to ask you for perfection. I only hope we can be a safe and honest place for each other: a place where we can speak freely, where we don't have to hide our feelings, and where love always walks hand in hand with respect and trust.</p>
+    <p>Sometimes I wonder how my feelings keep growing like this. How can one person become more precious with every passing day? And then I realise that perhaps love doesn't always need a new explanation. Sometimes a familiar voice, a shared laugh, or even a quiet thought is enough to remind the heart why it cares so deeply.</p>
+    <p>I cannot measure this love with numbers or fit it into a single sentence. It is not limited to one day, one moment, or one perfect memory. It is a feeling that continues to grow — gently, sincerely, and with every new day.</p>
+    <p class="lead">Today, you are more precious to me than yesterday. And tomorrow, I hope to cherish you even more than I do today.</p>
+    <p>I don't know exactly what the future has planned for us, or what unexpected turns life may bring. But I do know what I wish to bring to this relationship: honesty, loyalty, respect, patience, and a heart that keeps choosing love through ordinary days as well as difficult ones.</p>
+    <p>I want our love to be beautiful not only in the things we say, but in the way we treat each other — in the way we protect each other's dreams, respect each other's feelings, celebrate each other's happiness, and stand together with understanding.</p>
+    <p>So if you ever wonder whether my love is still the same, remember this: it has not stood still since the day it began. It has been growing, finding deeper roots, and becoming more meaningful with time.</p>
+    <p>I loved you yesterday. I love you today. And I hope that every tomorrow gives me another reason to love you even more.</p>
+    <p>I love you for who you are, for the feelings you bring into my life, for your happiness, and for the beautiful bond we are building together.</p>
+    <p>My one wish is simple: may our love never become just an old story. May it keep becoming more beautiful. May every new chapter carry affection, trust, laughter, and the choice to stand beside each other.</p>
+    <p>And whenever you think of me in a quiet moment, I hope you feel this truth: somewhere, there is a heart that is grateful for you, thinks of you with tenderness, and loves you a little more with every passing day.</p>
+    <div class="heartline">❦</div>
+    <p class="lead" style="text-align:center">Because I truly love you, Enora — and this love keeps growing. It isn't fading. ❤️</p>
+    <p class="sign">Always with love,<br>Yours, from the heart ♥</p>
+  </article>
+  <footer>MADE WITH LOVE · ONE HEART, A THOUSAND FEELINGS</footer>
+</main>
+<script>
+const envelope=document.getElementById('envelope'),letter=document.getElementById('letter'),hint=document.getElementById('hint');
+function openLetter(){envelope.classList.add('open');letter.classList.add('show');hint.textContent='A LETTER FROM THE HEART — TAKE YOUR TIME';document.getElementById('openBtn').textContent='LETTER OPENED ♥';setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'start'}),450);petals();}
+envelope.addEventListener('click',openLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});document.getElementById('openBtn').addEventListener('click',openLetter);
+function petals(){for(let i=0;i<18;i++){const p=document.createElement('span');p.className='petal';p.textContent=['❀','♥','✦'][i%3];p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(6+Math.random()*7)+'s';p.style.fontSize=(12+Math.random()*15)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),14000);}}
+/* Original, gentle synthesized ambient notes; starts only after the visitor presses the music button. */
+let audioCtx=null,playing=false,timer=null,step=0;
+const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+function playNote(){if(!audioCtx||!playing)return;const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[step%notes.length];gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.045,now+.35);gain.gain.exponentialRampToValueAtTime(.001,now+2.2);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+2.25);step++;timer=setTimeout(playNote,1050);}
+document.getElementById('musicBtn').addEventListener('click',async()=>{const b=document.getElementById('musicBtn');if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();playing=!playing;if(playing){playNote();b.textContent='♫ PAUSE MUSIC';}else{clearTimeout(timer);b.textContent='♫ PLAY SOFT MUSIC';}});
+</script>
+</body>
+</html>
