@@ -1,36 +1,367 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Love Calculator — Marker ❤️ Enora</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff1e5;font-family:'Noto Nastaliq Urdu',serif;background:radial-gradient(ellipse at 50% 0%,#791b39,#35091d 48%,#100309);text-align:center}
-header{padding:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #d8a44f77;background:#18040de8}
-.logo{font:italic 25px 'Playfair Display',serif;color:#f6d58b}a{color:#ffe8bd;text-decoration:none;border:1px solid #e6bb6a;border-radius:30px;padding:8px 15px}
-main{width:min(720px,92%);margin:30px auto 45px}.heart{font-size:55px;display:block;animation:beat 1.8s infinite}
-h1{font:italic clamp(38px,7vw,58px) 'Playfair Display',serif;color:#f6d58b;margin:8px;text-shadow:0 0 24px #ffb66b66}
-.tag{font-size:19px;color:#ffd5df}.panel{padding:clamp(20px,5vw,38px);border:1px solid #e3b45f99;border-radius:28px;background:linear-gradient(145deg,#51122bdf,#1b050ff2);box-shadow:0 15px 45px #0006}
-.names{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:22px 0}.name{border:1px solid #e6bd70;border-radius:14px;padding:13px 8px;background:#210712;color:#ffe7c0;font:22px 'Playfair Display',serif}.plus{color:#ff8ba5;font-size:25px}
-button{cursor:pointer;border:0;border-radius:30px;padding:13px 28px;color:#390c1d;background:linear-gradient(110deg,#ffe5a1,#f18ca5);font:600 17px 'Playfair Display',serif;box-shadow:0 0 22px #ff8ba555}
-.result{display:none;margin-top:26px;padding:22px 14px;border-radius:22px;border:1px solid #e8c36f;background:#1c0611}.result.show{display:block;animation:pop .7s ease}
-.percent{font:700 clamp(65px,14vw,100px) 'Playfair Display',serif;color:#ffd987;text-shadow:0 0 28px #ffc45e77;line-height:1.2}
-h2{color:#ffb3c4;font-size:25px;font-weight:500;margin:8px 0}.bar{height:13px;border-radius:20px;background:#542039;overflow:hidden;margin:18px auto;max-width:420px;direction:ltr}.fill{height:100%;width:0;background:linear-gradient(90deg,#f6cf76,#ff7799);border-radius:20px;transition:width 1.5s}
-.joke{font-size:20px;line-height:2;color:#fff0d7;margin:16px auto 6px}.gst{color:#ffd27a;font-weight:600}.note{font:13px 'Playfair Display',serif;color:#dcb7c0;margin-top:15px}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}footer{color:#d9b1ba;padding:22px}
-.petal{position:fixed;top:-30px;pointer-events:none;color:#ff819d;animation:fall linear forwards}@keyframes beat{50%{transform:scale(1.12)}}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translateY(110vh) rotate(480deg);opacity:0}}
-@media(max-width:500px){header{justify-content:center}.names{grid-template-columns:1fr}.plus{line-height:1}.panel{padding:22px 15px}}
-</style></head>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  color: #fff5e8;
+  background:
+    radial-gradient(circle at top, #762d49, #2b101f 70%);
+  text-align: center;
+}
+
+header {
+  width: 100%;
+  padding: 15px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid #b98b58;
+}
+
+header a, .nav-btn {
+  color: #ffe0a5;
+  text-decoration: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  border: 1px solid #b98b58;
+  border-radius: 20px;
+  padding: 8px 13px;
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 30px 16px 45px;
+}
+
+h1 {
+  color: #ffd98e;
+  font-size: clamp(27px, 7vw, 42px);
+  margin: 15px 0;
+  line-height: 1.7;
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 2.2;
+  color: #ffe9d2;
+}
+
+.calculator {
+  margin: 28px auto;
+  padding: 22px 15px;
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid #d4a56b;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+}
+
+.names {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.name {
+  min-width: 0;
+  padding: 13px 5px;
+  border: 1px solid #d6a76e;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#542039,#8b3855);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 4vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.heart {
+  color: #ffb2c5;
+  font-size: 25px;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.25); }
+}
+
+button {
+  width: 100%;
+  max-width: 290px;
+  padding: 14px 18px;
+  border: 1px solid #ffe0a5;
+  border-radius: 30px;
+  color: #411a2b;
+  background: linear-gradient(110deg,#ffe5a1,#f1b96b);
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.result {
+  display: none;
+  margin-top: 28px;
+  padding: 22px 14px;
+  border-radius: 20px;
+  background: #3a1428;
+  border: 1px solid #d6a76e;
+  overflow: hidden;
+}
+
+.result.show {
+  display: block;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.percent {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 18vw, 100px);
+  font-weight: 700;
+  color: #ffd27a;
+  line-height: 1.3;
+  text-shadow: 0 0 25px #ffb45e;
+  direction: ltr;
+}
+
+.bar {
+  width: 100%;
+  height: 15px;
+  margin: 18px auto;
+  background: #24101b;
+  border-radius: 20px;
+  overflow: hidden;
+  direction: ltr;
+}
+
+.fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg,#e9a45f,#ffe5a1);
+  border-radius: 20px;
+  transition: width 1.8s ease;
+}
+
+.result h2 {
+  color: #ffd98e;
+  font-size: 22px;
+  line-height: 1.8;
+}
+
+.result p {
+  font-size: 16px;
+  line-height: 2.2;
+  margin: 12px 0;
+}
+
+.gst {
+  color: #ffcc91;
+  font-size: 18px !important;
+}
+
+.footer {
+  margin-top: 35px;
+  padding: 15px;
+  color: #e8c18e;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  color: #ffb4c5;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 0;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 12px 8px;
+    gap: 7px;
+  }
+
+  header a {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+
+  main {
+    padding: 20px 12px 35px;
+  }
+
+  .calculator {
+    padding: 18px 12px;
+  }
+
+  .names {
+    gap: 7px;
+  }
+
+  .name {
+    font-size: 16px;
+    padding: 12px 3px;
+  }
+
+  .result {
+    padding: 20px 12px;
+  }
+
+  .result p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  header a {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+
+  .names {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .heart {
+    line-height: 1;
+  }
+}
+</style>
+</head>
+
 <body>
-<header><div class="logo">Marker <span style="color:#ff7898">♥</span> Enora</div><a href="page2.html">← Back To Our Story</a></header>
-<main><span class="heart">💗</span><h1>Love Calculator</h1><p class="tag">دو نام، ایک خوبصورت کہانی — اور تھوڑا سا حساب! 😂</p>
-<section class="panel"><div class="names"><div class="name">Marker</div><div class="plus">❤️</div><div class="name">Enora</div></div>
-<button id="calculate">Calculate Our Love 💕</button>
-<div class="result" id="result" aria-live="polite"><div class="percent">92%</div><h2>True Love Connection ❤️</h2><div class="bar"><div class="fill" id="fill"></div></div>
-<p class="joke">Enora: 100% کیوں نہیں؟ 🤔<br>Calculator: <span class="gst">8% General Sales Tax میں چلا گیا! 😂</span><br>Marker: لیکن باقی 92% بھی صرف تمہارا ہے! ❤️</p>
-<p class="note">*Just for fun — محبت کا اصل حساب کیلکولیٹر نہیں کر سکتا۔</p></div>
-<div class="actions"><a href="index.html">Home ❤️</a><a href="page2.html">Our Story 🌹</a></div></section></main>
-<footer>Our Story Has No Ending... ❤️<br><span style="font:italic 20px 'Playfair Display',serif;color:#f6d58b">A Love Story By Marker</span></footer>
+
+<header>
+  <a href="index.html">Home</a>
+  <a href="page2.html">Our Story</a>
+  <a href="page3.html">Love Calculator</a>
+</header>
+
+<main>
+  <h1>Marker ❤️ Enora</h1>
+
+  <p class="subtitle">
+    دیکھتے ہیں ہماری محبت کا حساب کیا کہتا ہے؟ 💕
+  </p>
+
+  <section class="calculator">
+
+    <h2>Our Love Calculator</h2>
+
+    <div class="names">
+      <div class="name">Marker</div>
+      <div class="heart">❤️</div>
+      <div class="name">Enora</div>
+    </div>
+
+    <button onclick="calculateLove()">
+      Calculate Our Love 💕
+    </button>
+
+    <div class="result" id="result">
+
+      <div class="percent">92%</div>
+
+      <h2>True Love Connection ❤️</h2>
+
+      <div class="bar">
+        <div class="fill" id="fill"></div>
+      </div>
+
+      <p class="gst">
+        Enora: 100% Kyun Nahi? 😂
+      </p>
+
+      <p>
+        Calculator: 8% General Sales Tax Mein Chala Gaya! 🤣
+      </p>
+
+      <p>
+        Marker: Lekin Dil Ka Tax Sirf Tumhare Naam Hai! ❤️
+      </p>
+
+      <p>
+        Government Ne 8% Le Liya,
+        Magar Baaki 92% Bhi Sirf Tumhara Hai! 💖
+      </p>
+
+    </div>
+  </section>
+
+  <a class="nav-btn" href="page2.html">← Back To Our Story</a>
+
+  <div class="footer">
+    Our Story Has No Ending... ❤️
+    <br>
+    Forever Marker & Enora
+  </div>
+</main>
+
 <script>
-document.getElementById('calculate').addEventListener('click',()=>{const r=document.getElementById('result');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');setTimeout(()=>document.getElementById('fill').style.width='92%',80)});
-function petal(){const p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.5?'♥':'✿';p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*16)+'px';p.style.animationDuration=(6+Math.random()*7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),14000)}setInterval(petal,650);
-</script></body></html>
+function calculateLove() {
+  const result = document.getElementById('result');
+  const fill = document.getElementById('fill');
+
+  result.classList.add('show');
+
+  setTimeout(function() {
+    fill.style.width = '92%';
+  }, 200);
+}
+
+for (let i = 0; i < 12; i++) {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.textContent = Math.random() > 0.5 ? '❤' : '🌸';
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.animationDuration = (6 + Math.random() * 8) + 's';
+  petal.style.animationDelay = Math.random() * 8 + 's';
+  petal.style.fontSize = (12 + Math.random() * 13) + 'px';
+  document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
