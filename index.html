@@ -61,4 +61,16 @@ env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e
 let ctx=null,on=false,timer=null,n=0,notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
 function note(){if(!ctx||!on)return;let t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[n++%notes.length];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.04,t+.35);g.gain.exponentialRampToValueAtTime(.001,t+2.2);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+2.25);timer=setTimeout(note,1050)}
 document.getElementById('music').addEventListener('click',async()=>{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();on=!on;let b=document.getElementById('music');if(on){note();b.textContent='♫ موسیقی روکیں'}else{clearTimeout(timer);b.textContent='♫ ہلکی موسیقی چلائیں'}});
-</script></body></html>
+</script><a href="page2.html" style="
+display:block;
+width:fit-content;
+margin:25px auto;
+padding:12px 28px;
+background:linear-gradient(90deg,#f6d58b,#ff7896);
+color:#4b1025;
+border-radius:30px;
+text-decoration:none;
+font-size:18px;
+">
+اگلا صفحہ ❤️
+</a></body></html>
