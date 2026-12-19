@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,136 +6,604 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#160910">
 <title>Marker &amp; Enora | Time Machine</title>
+
 <style>
-:root{--gold:#f2d28b;--gold2:#bd8d45;--cream:#fff3d8;--wine:#5c1835;--bg:#10070d}
+:root{
+ --gold:#f2d28b;
+ --gold2:#bd8d45;
+ --cream:#fff3d8;
+ --wine:#5c1835;
+ --bg:#10070d;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#57213c 0,#210d1a 42%,#0d060b 100%);min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#f6d99b 1px,transparent 1px);background-size:46px 46px}
-.wrap{width:min(920px,92%);margin:auto;padding:28px 0 60px;position:relative}
-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:35px}
-nav a{color:#45172c;background:linear-gradient(135deg,#ffe5a1,#c99750);text-decoration:none;font: bold 13px Arial,sans-serif;border:1px solid #d6ae6b;padding:10px 15px;border-radius:30px}
-nav a:focus-visible{outline:3px solid white;outline-offset:3px}
-.hero{text-align:center;padding:26px 12px 35px}
-.kicker{font:11px Arial,sans-serif;letter-spacing:4px;color:var(--gold2);text-transform:uppercase}
-h1{font-size:clamp(38px,8vw,70px);font-weight:normal;line-height:1.03;margin:17px 0 12px;color:var(--gold);text-shadow:0 0 28px #e8b85b45}
-.sub{font:14px/1.7 Arial,sans-serif;color:#e6cbd4;max-width:540px;margin:0 auto}
-.clock{margin:26px auto 0;width:118px;height:118px;border:1px solid #d6ae6b;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 35px #d6ae6b2b,inset 0 0 25px #d6ae6b17;color:var(--gold);font-size:42px}
-.section-title{text-align:center;color:var(--gold);font-size:26px;font-weight:normal;margin:25px 0 8px}
-.hint{text-align:center;font:12px Arial,sans-serif;color:#cbaeb8;margin:0 0 28px}
-.timeline{position:relative;max-width:700px;margin:auto;padding:5px 0}
-.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,#d7ad69,#d7ad69,transparent)}
-.event{width:50%;padding:0 30px 28px 0;position:relative}
-.event:nth-child(even){margin-left:50%;padding:0 0 28px 30px}
-.event:after{content:"";position:absolute;right:-6px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px #f2d28b}
-.event:nth-child(even):after{right:auto;left:-5px}
-.event button{width:100%;text-align:left;color:var(--cream);background:linear-gradient(145deg,#351426,#1c0b15);border:1px solid #b88b5166;border-radius:16px;padding:18px;cursor:pointer;transition:.25s;box-shadow:0 12px 30px #0005}
-.event button:hover,.event button:focus{transform:translateY(-3px);border-color:var(--gold);outline:none}
-.date{font:10px Arial,sans-serif;letter-spacing:2px;color:var(--gold2);text-transform:uppercase}
-.event h3{font-size:20px;font-weight:normal;margin:9px 0 5px;color:var(--gold)}
-.event p{font:12px/1.6 Arial,sans-serif;color:#d8bdc7;margin:0}
-.detail{display:none;margin-top:12px;border-top:1px solid #b88b514d;padding-top:13px}
+body{
+ margin:0;
+ color:var(--cream);
+ font-family:Georgia,'Times New Roman',serif;
+ background:radial-gradient(ellipse at 50% 0%,#57213c 0,#210d1a 42%,#0d060b 100%);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.22;
+ background-image:radial-gradient(#f6d99b 1px,transparent 1px);
+ background-size:46px 46px;
+}
+.wrap{
+ width:min(920px,92%);
+ margin:auto;
+ padding:28px 0 60px;
+ position:relative;
+}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-bottom:35px;
+}
+nav a{
+ color:#45172c;
+ background:linear-gradient(135deg,#ffe5a1,#c99750);
+ text-decoration:none;
+ font:bold 13px Arial,sans-serif;
+ border:1px solid #d6ae6b;
+ padding:10px 15px;
+ border-radius:30px;
+}
+nav a:focus-visible{
+ outline:3px solid white;
+ outline-offset:3px;
+}
+.hero{
+ text-align:center;
+ padding:26px 12px 35px;
+}
+.kicker{
+ font:11px Arial,sans-serif;
+ letter-spacing:4px;
+ color:var(--gold2);
+ text-transform:uppercase;
+}
+h1{
+ font-size:clamp(38px,8vw,70px);
+ font-weight:normal;
+ line-height:1.03;
+ margin:17px 0 12px;
+ color:var(--gold);
+ text-shadow:0 0 28px #e8b85b45;
+}
+.sub{
+ font:14px/1.7 Arial,sans-serif;
+ color:#e6cbd4;
+ max-width:540px;
+ margin:0 auto;
+}
+.clock{
+ margin:26px auto 0;
+ width:118px;
+ height:118px;
+ border:1px solid #d6ae6b;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ box-shadow:0 0 35px #d6ae6b2b,inset 0 0 25px #d6ae6b17;
+ color:var(--gold);
+ font-size:42px;
+}
+.section-title{
+ text-align:center;
+ color:var(--gold);
+ font-size:26px;
+ font-weight:normal;
+ margin:25px 0 8px;
+}
+.hint{
+ text-align:center;
+ font:12px Arial,sans-serif;
+ color:#cbaeb8;
+ margin:0 0 28px;
+}
+.timeline{
+ position:relative;
+ max-width:700px;
+ margin:auto;
+ padding:5px 0;
+}
+.timeline:before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:0;
+ bottom:0;
+ width:1px;
+ background:linear-gradient(transparent,#d7ad69,#d7ad69,transparent);
+}
+.event{
+ width:50%;
+ padding:0 30px 28px 0;
+ position:relative;
+}
+.event:nth-child(even){
+ margin-left:50%;
+ padding:0 0 28px 30px;
+}
+.event:after{
+ content:"";
+ position:absolute;
+ right:-6px;
+ top:18px;
+ width:11px;
+ height:11px;
+ border-radius:50%;
+ background:var(--gold);
+ box-shadow:0 0 14px #f2d28b;
+}
+.event:nth-child(even):after{
+ right:auto;
+ left:-5px;
+}
+.event-toggle{
+ width:100%;
+ text-align:left;
+ color:var(--cream);
+ background:linear-gradient(145deg,#351426,#1c0b15);
+ border:1px solid #b88b5166;
+ border-radius:16px;
+ padding:18px;
+ cursor:pointer;
+ transition:.25s;
+ box-shadow:0 12px 30px #0005;
+ font-family:inherit;
+}
+.event-toggle:hover,
+.event-toggle:focus{
+ transform:translateY(-3px);
+ border-color:var(--gold);
+ outline:none;
+}
+.date{
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+ color:var(--gold2);
+ text-transform:uppercase;
+}
+.event h3{
+ font-size:20px;
+ font-weight:normal;
+ margin:9px 0 5px;
+ color:var(--gold);
+}
+.event p{
+ font:12px/1.6 Arial,sans-serif;
+ color:#d8bdc7;
+ margin:0;
+}
+.detail{
+ display:none;
+ margin-top:12px;
+ border:1px solid #b88b514d;
+ border-radius:0 0 16px 16px;
+ padding:13px;
+ background:#1b0a14aa;
+}
 .event.open .detail{display:block}
-.detail img{width:100%;height:auto;display:block;border-radius:10px;margin-top:10px;border:1px solid #d7ad6955}
-.detail .caption{font:13px/1.65 Arial,sans-serif;color:#f1dfe5;margin-top:10px}
-.detail .small{font:10px Arial,sans-serif;color:#c5a4b1;margin-top:8px}
-.end{text-align:center;margin:32px auto 0;max-width:570px;padding:25px 18px;border:1px solid #b88b5166;border-radius:18px;background:#200d18aa}
-.end .heart{font-size:32px;color:#f2b5c6}
-.end h2{font-weight:normal;color:var(--gold);font-size:25px;margin:10px 0}
-.end p{font:13px/1.7 Arial,sans-serif;color:#e2cbd3}
-footer{text-align:center;color:#9d7888;font:10px Arial,sans-serif;letter-spacing:2px;margin-top:35px}
+.detail img{
+ width:100%;
+ height:auto;
+ display:block;
+ border-radius:10px;
+ margin-top:10px;
+ border:1px solid #d7ad6955;
+}
+.detail .caption{
+ font:13px/1.75 Arial,sans-serif;
+ color:#f1dfe5;
+ margin-top:10px;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+.detail .small{
+ font:10px Arial,sans-serif;
+ color:#c5a4b1;
+ margin-top:12px;
+ text-align:right;
+ letter-spacing:2px;
+}
+.end{
+ text-align:center;
+ margin:32px auto 0;
+ max-width:570px;
+ padding:25px 18px;
+ border:1px solid #b88b5166;
+ border-radius:18px;
+ background:#200d18aa;
+}
+.end .heart{
+ font-size:32px;
+ color:#f2b5c6;
+}
+.end h2{
+ font-weight:normal;
+ color:var(--gold);
+ font-size:25px;
+ margin:10px 0;
+}
+.end p{
+ font:13px/1.7 Arial,sans-serif;
+ color:#e2cbd3;
+}
+footer{
+ text-align:center;
+ color:#9d7888;
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+ margin-top:35px;
+}
 @media(max-width:600px){
  .timeline:before{left:10px}
- .event,.event:nth-child(even){width:100%;margin:0;padding:0 0 20px 32px}
- .event:after,.event:nth-child(even):after{left:5px;right:auto}
+ .event,.event:nth-child(even){
+  width:100%;
+  margin:0;
+  padding:0 0 20px 32px;
+ }
+ .event:after,.event:nth-child(even):after{
+  left:5px;
+  right:auto;
+ }
  .wrap{padding-top:18px}
  .hero{padding-top:18px}
- .event button{padding:15px}
+ .event-toggle{padding:15px}
+ .detail{padding:10px}
 }
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
 <nav aria-label="Website navigation">
 <a href="index.html">🏠 Home</a>
 <a href="page2.html">💌 Our Story</a>
 <a href="page3.html">💘 Love Calculator</a>
 <a href="time-machine.html">⏳ Time Machine</a>
 </nav>
+
 <header class="hero">
 <div class="kicker">A journey through our moments</div>
 <h1>Our Time Machine</h1>
-<p class="sub">Some moments pass by. The special ones become part of us.<br>Choose a date and travel back to that little piece of our story.</p>
+<p class="sub">
+Some moments pass by. The special ones become part of us.
+<br>
+Choose a date and travel back to that little piece of our story.
+</p>
 <div class="clock">⌛</div>
 </header>
+
 <h2 class="section-title">Select A Moment</h2>
 <p class="hint">TAP ANY MEMORY TO OPEN ITS TIME CAPSULE</p>
+
 <section class="timeline">
+
+<!-- MEMORY 01: 10 JANUARY -->
+
 <div class="event">
-<button type="button" aria-expanded="false">
-<div class="date">06 February 2026 · Memory 01</div>
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">10 January 2026 · Memory 01</div>
+<h3>YOU ARE MY IMAGINATION</h3>
+<p>My favourite thought, my sweetest imagination. ❤️</p>
+</button>
+<div class="detail">
+<div class="caption">
+I Don't Know When It Started, But Somewhere
+Between Silence And Dreams, You Became
+The Place My Mind Always Returns To. In Every
+Quiet Moment, I Find Myself Thinking About
+You-Imagining Your Smile, The Way Your
+Eyes Speak Without Words, The Comfort Your
+Presence Brings Even When You're Far Away.
+You Live In My Thoughts So Naturally, As If
+My Heart Memorized You Long Ago. I Imagine
+Conversations We Haven't Had Yet, Moments
+We Haven't Lived Yet, Laughter That Feels Real
+Even Before ly Happens. Sometimes I Catch
+Myself Smiling For No Reason, Only To Realize
+It's Because You Crossed My Mind Again.
+You Are My Favorite Thought, M Sweetest
+Imagination, The Feeling That Stays When
+Everything Else Fades. Even When The World
+Is Loud, My Thoughts Of You Are Calm, Warm,
+And Endless. Thinking About You Isn't A Choice
+Anymore-It's A Habit My Heart Refuses To
+Break
+</div>
+<img src="images/pic1.jpg" alt="Memory picture 1" loading="lazy">
+<img src="images/pic2.jpg" alt="Memory picture 2" loading="lazy">
+<img src="images/pic3.jpg" alt="Memory picture 3" loading="lazy">
+<img src="images/pic4.jpg" alt="Memory picture 4" loading="lazy">
+<img src="images/pic5.jpg" alt="Memory picture 5" loading="lazy">
+<img src="images/pic7.jpg" alt="Memory picture 7" loading="lazy">
+<img src="images/pic8.jpg" alt="Memory picture 8" loading="lazy">
+<img src="images/pic9.jpg" alt="Memory picture 9" loading="lazy">
+<img src="images/pic10.jpg" alt="Memory picture 10" loading="lazy">
+<div class="small">10 · 01 · 2026</div>
+</div>
+</div>
+
+<!-- MEMORY 02: 15 JANUARY -->
+
+<div class="event">
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">15 January 2026 · Memory 02</div>
+<h3>Lucky Fruit — Our Little Escape</h3>
+<p>Every game becomes special when we play together. ♥</p>
+</button>
+<div class="detail">
+<div class="caption">
+Every time we sit together to play Lucky
+Fruit game (Greedy), the world around me
+fades away. It's not just a game for me—it's
+a moment where laughter becomes louder,
+smiles become deeper, and time slows down.
+I enjoy every spin, every win, and even every
+loss, because I'm playing it with you. Your
+excitement, your little reactions, and the way
+you celebrate make the game feel alive. Lucky
+Fruit has become our small escape, a place
+where fun meets togetherness. I don't play
+it to win coins-I play it to feel close to you,
+to share happiness, and to create memories.
+As long as I'm playing Lucky Fruit with you,
+I already feel like the luckiest person in the
+game. ♥
+</div>
+<img src="images/pic11.jpg" alt="Lucky Fruit memory" loading="lazy">
+<div class="small">15 · 01 · 2026</div>
+</div>
+</div>
+
+<!-- MEMORY 03: 06 FEBRUARY -->
+
+<div class="event">
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">06 February 2026 · Memory 03</div>
 <h3>Zimi's Birthday Celebration</h3>
 <p>A day filled with celebration and happy little moments.</p>
+</button>
 <div class="detail">
-<div class="caption">A special day worth keeping in our little time machine. Every shared moment becomes a memory we can revisit.</div>
+<div class="caption">
+A special day worth keeping in our little time machine.
+Every shared moment becomes a memory we can revisit.
+</div>
 <img src="images/memory-2026-02-06-1.png" alt="Birthday memory one" loading="lazy">
 <img src="images/memory-2026-02-06-2.png" alt="Birthday memory two" loading="lazy">
 <img src="images/memory-2026-02-06-3.png" alt="Birthday memory comments" loading="lazy">
 <div class="small">06 · 02 · 2026</div>
 </div>
-</button>
 </div>
+
+<!-- MEMORY 04: 07 FEBRUARY -->
+
 <div class="event">
-<button type="button" aria-expanded="false">
-<div class="date">07 February 2026 · Memory 02</div>
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">07 February 2026 · Memory 04</div>
 <h3>Happy Rose Day</h3>
 <p>A little rose, a little sweetness, and a moment to remember.</p>
+</button>
 <div class="detail">
-<div class="caption">Some feelings are better remembered than explained. This moment is saved right here.</div>
+<div class="caption">
+Some feelings are better remembered than explained.
+This moment is saved right here.
+</div>
 <img src="images/memory-2026-02-07-1.png" alt="Rose Day memory one" loading="lazy">
 <img src="images/memory-2026-02-07-2.png" alt="Rose Day memory two" loading="lazy">
 <img src="images/memory-2026-02-07-3.png" alt="Rose Day comments" loading="lazy">
 <div class="small">07 · 02 · 2026</div>
 </div>
-</button>
 </div>
+
+<!-- MEMORY 05: 08 FEBRUARY -->
+
 <div class="event">
-<button type="button" aria-expanded="false">
-<div class="date">08 February 2026 · Memory 03</div>
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">08 February 2026 · Memory 05</div>
 <h3>Love Is Our Weapon</h3>
 <p>A line that became a little part of our story.</p>
+</button>
 <div class="detail">
-<div class="caption">A reminder that the strongest stories are built with patience, kindness, and care.</div>
+<div class="caption">
+A reminder that the strongest stories are built with patience,
+kindness, and care.
+</div>
 <img src="images/memory-2026-02-08.png" alt="Love Is Our Weapon memory" loading="lazy">
 <div class="small">08 · 02 · 2026</div>
 </div>
-</button>
 </div>
+
+<!-- MEMORY 06: 16 FEBRUARY -->
+
+<div class="event">
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">16 February 2026 · Memory 06</div>
+<h3>Thanks Ahlan ❤</h3>
+<p>A digital moment, music, emotions, and two souls connected.</p>
+</button>
+<div class="detail">
+<div class="caption">
+In this mesmerizing digital moment, you
+connect two souls beyond distance, beyond
+screens, and beyond words - united by music,
+emotions, and the magic of a luxurious virtual
+voice chat room. Surrounded by glowing lights,
+floating hearts, and rhythmic musical notes,
+they seem lost in a world that belongs only
+to them. The soft glow of the interface, the
+elegant frames, and the sparkling sound waves
+symbolize not just a conversation, but a bond
+that feels alive, vibrant, and deeply meaningful.
+</div>
+<img src="images/pic12.jpg" alt="Thanks Ahlan memory" loading="lazy">
+<div class="small">16 · 02 · 2026</div>
+</div>
+</div>
+
+<!-- MEMORY 07: 15 OCTOBER -->
+
+<div class="event">
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">15 October 2026 · Memory 07</div>
+<h3>Enora — Happy Birthday</h3>
+<p>Happy Birthday, My Lucky Champ + My Watermelon 🍉</p>
+</button>
+<div class="detail">
+<div class="caption">
+happy birthday my lucky champ +my
+watermelon
+@Marker-*
+
+Tum jiyo hazaron
+Saal ye Meri ha arzuu happy birthday too you
+happy birthday too you happy birthday to
+my mood changer happy birthday to you
+TU taa tariyan to v sohra Tere warga koi na
+hona ay tumsa mile Jo koi rehguzr Dunia
+se Kon Dary Chaar kadam kia sari Umar chal
+denge sath Tere Dil diyan gallan karange
+Naal naal beh k ankh naal ankh nu milaake
+Once again HBD my captain ♥ Allah pak
+apko seht tandrusti wali lambi Zindagi de
+koi ghum apki Zindagi men na aye humesha
+hanste muskurate rahy guruu g
+partner
+my Ono
+greedy apko dher sari bars de jaa
+Thakur jee le greedy asii Tere naal aa
+Tum ho to Sab Achaa ha❤Tum ho to waqt
+thamma ha ik Dunia sapno cha Tum ho to is pe
+yaqeen ha❤
+</div>
+<img src="images/pic14.jpg" alt="Enora birthday memory" loading="lazy">
+<div class="small">15 · 10 · 2026</div>
+</div>
+</div>
+
+<!-- MEMORY 08: 13 NOVEMBER -->
+
+<div class="event">
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">13 November 2026 · Memory 08</div>
+<h3>Alhamdulillah — One Year Of Love</h3>
+<p>One year of beautiful memories and a chemistry of our own. ♾️</p>
+</button>
+<div class="detail">
+<div class="caption">
+Alhamdulillah
+Finally Hamari Mohabbat Ko Ek Saal Hone Wala
+Hai...
+Ek Aisa Saal Jo Sirf Din, Mahinon Aur Tareekhon
+Ka Safar Nahi Tha, Balki Dher Sari Pyari
+Baton, Hansi Mazak, Narazgiyon, Manane Aur
+Khoobsurat Yaadon Ka Ek Haseen Safar Raha.
+Socha Kyun Na Hamari Is Mohabbat Ko
+Chemistry Ke Ek Mazedaar Experiment Ki Tarah
+Dikhaya Jaye! e
+CLELL
+Hamari Batein = Always Hot
+Hamari Mohabbat = 100% Pure
+Hamara Bharosa = Strong Bond
+Hamari Masti = Unlimited
+Hamari Chemistry = One Of A Kind
+∞ Final Result = Together Forever!
+Na Is Experiment Ka Koi End Hai, Na Is
+Mohabbat Ki Koi Expiry Date!
+Bas Dua Hai Ke Ye Khoobsurat Safar Yunhi
+Muskurahaton, Khushiyon Aur Dher Sari Pyari
+Yaadon Ke Sath Chalta Rahe.
+One Year Of Beautiful Memories, Countless
+Smiles And A Chemistry That Deserves No
+Explanation!
+Marker ♥ Enora - Still The Same Magic, Just
+More Memories! ∞
+</div>
+<img src="images/pic13.jpg" alt="One year of beautiful memories" loading="lazy">
+<div class="small">13 · 11 · 2026</div>
+</div>
+</div>
+
+<!-- MEMORY 09: 29 NOVEMBER -->
+
+<div class="event">
+<button class="event-toggle" type="button" aria-expanded="false">
+<div class="date">29 November 2026 · Memory 09</div>
+<h3>Enora — A Thousand Times</h3>
+<p>Every time, every choice, I would choose our moments. ♥</p>
+</button>
+<div class="detail">
+<div class="caption">
+If I could choose my destiny a thousand times,
+I would still choose the moments spent with
+you
+@Marker-*
+</div>
+<img src="images/pic15.jpg" alt="Enora memory picture 15" loading="lazy">
+<img src="images/pic16.jpg" alt="Enora memory picture 16" loading="lazy">
+<img src="images/pic17.jpg" alt="Enora memory picture 17" loading="lazy">
+<div class="small">29 · 11 · 2026</div>
+</div>
+</div>
+
 </section>
+
 <section class="end">
 <div class="heart">♥</div>
 <h2>The Journey Is Still Going</h2>
-<p>This time machine is not finished. New dates, new pictures, and new chapters can be added whenever you are ready.</p>
-</section>
-<footer>MARKER &amp; ENORA · EVERY MOMENT HAS A PLACE</footer>
+<p>
+Every picture has a story. Every date holds a feeling.
+And every memory is another little chapter of Marker &amp; Enora.
+<br><br>
+This Time Machine will always have space for new memories.
+</p>
+<div style="color:#f2d28b;font-size:22px;margin-top:15px">
+Marker ♥ Enora ∞
 </div>
+</section>
+
+<footer>
+MARKER &amp; ENORA · EVERY MOMENT HAS A PLACE
+</footer>
+
+</div>
+
 <script>
-document.querySelectorAll('.event button').forEach(button=>{
+document.querySelectorAll('.event-toggle').forEach(button=>{
  button.addEventListener('click',()=>{
   const card=button.closest('.event');
   const wasOpen=card.classList.contains('open');
+
   document.querySelectorAll('.event').forEach(item=>{
    item.classList.remove('open');
-   item.querySelector('button').setAttribute('aria-expanded','false');
+   item.querySelector('.event-toggle')
+    .setAttribute('aria-expanded','false');
   });
+
   if(!wasOpen){
    card.classList.add('open');
    button.setAttribute('aria-expanded','true');
+   setTimeout(()=>{
+    card.scrollIntoView({
+     behavior:'smooth',
+     block:'nearest'
+    });
+   },100);
   }
  });
 });
 </script>
-<!-- Elfsight Popup | Untitled Popup -->
-<script src="https://elfsightcdn.com/platform.js" async></script>
-<div class="elfsight-app-456601a9-9235-486b-afc5-d8f6d218d3bf" data-elfsight-app-lazy></div></body>
+
+</body>
 </html>
