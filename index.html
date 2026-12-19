@@ -58,9 +58,25 @@ const env=document.getElementById('env'),letter=document.getElementById('letter'
 function petals(){for(let i=0;i<18;i++){let p=document.createElement('span');p.className='petal';p.textContent=['❀','♥','✦'][i%3];p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(6+Math.random()*7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),14000)}}
 function openLetter(){env.classList.add('open');letter.classList.add('show');document.getElementById('hint').textContent='دل سے لکھا گیا خط — آرام سے پڑھیے';setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'start'}),450);petals()}
 env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});document.getElementById('open').addEventListener('click',openLetter);
-let ctx=null,on=false,timer=null,n=0,notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
-function note(){if(!ctx||!on)return;let t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[n++%notes.length];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.04,t+.35);g.gain.exponentialRampToValueAtTime(.001,t+2.2);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+2.25);timer=setTimeout(note,1050)}
-document.getElementById('music').addEventListener('click',async()=>{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();on=!on;let b=document.getElementById('music');if(on){note();b.textContent='♫ موسیقی روکیں'}else{clearTimeout(timer);b.textContent='♫ ہلکی موسیقی چلائیں'}});
+
+const audio = new Audio("music/our-song.mp3");
+audio.loop = true;
+
+document.getElementById('music').addEventListener('click', async () => {
+  const b = document.getElementById('music');
+
+  if (audio.paused) {
+    try {
+      await audio.play();
+      b.textContent = '♫ موسیقی روکیں';
+    } catch (error) {
+      b.textContent = '♫ دوبارہ چلائیں';
+    }
+  } else {
+    audio.pause();
+    b.textContent = '♫ ہلکی موسیقی چلائیں';
+  }
+});
 </script><a href="page2.html" style="
 display:block;
 width:fit-content;
