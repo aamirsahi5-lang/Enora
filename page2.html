@@ -49,4 +49,14 @@ const reveal=()=>document.getElementById('reveal').classList.add('show');documen
 let audio=null;document.getElementById('musicBtn').addEventListener('click',()=>{const b=document.getElementById('musicBtn');if(audio){audio.gain.gain.setTargetAtTime(0,audio.ctx.currentTime,.15);audio.ctx.close();audio=null;b.textContent='♪ Play Soft Melody';return}const c=new(window.AudioContext||window.webkitAudioContext)(),g=c.createGain();g.gain.value=.018;g.connect(c.destination);[261.63,329.63,392,329.63,293.66,349.23].forEach((f,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start(c.currentTime+i*.3);o.stop(c.currentTime+i*.3+.28)});audio={ctx:c,gain:g};b.textContent='♪ Stop Melody'});
 </script><a href="page3.html" style="display:block; width:fit-content; margin:30px auto; padding:14px 25px; background:linear-gradient(135deg,#ffe5a1,#d6a05d); color:#45172c; border:1px solid #ffe5a1; border-radius:30px; text-decoration:none; font-weight:bold; text-align:center; font-size:17px;">
 Calculate Our Love 💕
-</a></body></html>
+</a><div style="text-align:center; padding:25px 12px; margin:30px auto; max-width:500px;">
+  <h2 style="color:#e5c17b; margin-bottom:20px;">❤️ Our Beautiful Journey ❤️</h2>
+
+  <a href="index.html" style="display:block;margin:12px auto;padding:14px;background:linear-gradient(135deg,#ffe5a1,#c99750);color:#45172c;border-radius:30px;text-decoration:none;font-weight:bold;">🏠 Home — Page 1</a>
+
+  <a href="page2.html" style="display:block;margin:12px auto;padding:14px;background:linear-gradient(135deg,#ffe5a1,#c99750);color:#45172c;border-radius:30px;text-decoration:none;font-weight:bold;">💌 Our Love Story — Page 2</a>
+
+  <a href="page3.html" style="display:block;margin:12px auto;padding:14px;background:linear-gradient(135deg,#ffe5a1,#c99750);color:#45172c;border-radius:30px;text-decoration:none;font-weight:bold;">💘 Love Calculator — Page 3</a>
+
+  <a href="time-machine.html" style="display:block;margin:12px auto;padding:14px;background:linear-gradient(135deg,#ffe5a1,#c99750);color:#45172c;border-radius:30px;text-decoration:none;font-weight:bold;">⏳ Our Time Machine</a>
+</div></body></html>
