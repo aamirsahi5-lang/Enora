@@ -74,4 +74,12 @@ font-size:18px;
 ">My 7 Promises ❤️
 </a><a href="time-machine.html" style="display:block;width:fit-content;margin:25px auto;padding:14px 28px;background:linear-gradient(135deg,#ffe5a1,#c99750);color:#45172c;border-radius:30px;text-decoration:none;font-weight:bold;text-align:center;font-size:17px;box-shadow:0 4px 18px #d6a05d55;">
 ⏳ Enter Our Time Machine ❤️
-</a></body></html>
+</a><script>
+document.addEventListener("DOMContentLoaded", function () {
+  const audio = document.querySelector("audio");
+  if (audio) {
+    audio.src = "music/our-song.mp3";
+    audio.load();
+  }
+});
+</script></body></html>
