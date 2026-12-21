@@ -6,52 +6,103 @@
 <title>Magical Chocolate Jar | Marker & Enora</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff0dc;text-align:center;background:radial-gradient(circle at 50% 35%,#76132f,#31000f 65%,#100007);overflow-x:hidden}
-header{padding:25px 12px 10px;color:#ffda91}
+:root{--gold:#f4c875;--wine:#5b0b25;--cream:#fff0dc}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--cream);text-align:center;background:radial-gradient(ellipse at 50% 34%,#791b39 0,#39091d 48%,#100007 100%);overflow-x:hidden}
+header{padding:24px 12px 8px;color:#ffda91}
 header h1{font-size:clamp(27px,6vw,42px);margin:5px;text-shadow:0 0 15px #ffb52e}
-header p{color:#ffc6d4;font-style:italic}
-.greeting{margin:15px auto;max-width:440px;padding:16px;border:1px solid #dca64d;border-radius:18px;background:#4b0a20;box-shadow:0 0 20px #9a3d45}
+header p{color:#ffc6d4;font-style:italic;margin:8px}
+.greeting{margin:14px auto;max-width:440px;padding:15px;border:1px solid #dca64d;border-radius:18px;background:linear-gradient(135deg,#5b1028,#300817);box-shadow:0 0 20px #9a3d4566}
 #greetingTitle{color:#ffd67b;font-size:24px;margin:0 0 8px}
 #greetingText{margin:0;line-height:1.5}
-.instruction{color:#ffdcaa;margin:20px 10px}
-.jar-area{position:relative;width:min(340px,90vw);margin:25px auto 15px;height:340px;display:flex;align-items:flex-end;justify-content:center}
-.jar{position:relative;width:260px;height:265px;border:5px solid rgba(255,225,190,.75);border-radius:35px 35px 55px 55px;background:linear-gradient(110deg,rgba(255,255,255,.32),rgba(255,255,255,.04) 35%,rgba(255,180,180,.16));box-shadow:inset 8px 0 20px #ffffff35,0 0 30px #ffc46b65;overflow:visible}
-.jar:before{content:"";position:absolute;width:190px;height:25px;top:-22px;left:30px;border:5px solid #e5b45e;border-radius:12px;background:linear-gradient(#ffdd91,#98521d)}
-.jar:after{content:"🍫 CHOCOLATE JAR 🍫";position:absolute;top:42%;left:50%;transform:translateX(-50%);width:85%;padding:12px 3px;color:#ffdf99;font-size:15px;letter-spacing:1px;background:#570b26;border:2px solid #e9b45b;border-radius:12px;box-shadow:0 0 12px #ffb64b;z-index:3}
-.chocolates{position:absolute;inset:12px;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:5px;overflow:hidden;padding-bottom:18px}
-.choco{width:43px;height:30px;border-radius:7px;display:flex;justify-content:center;align-items:center;font-size:19px;box-shadow:0 2px 5px #0008}
-.hand{position:absolute;top:5px;left:50%;transform:translate(-50%,-20px);z-index:5;font-size:85px;filter:drop-shadow(0 5px 5px #0008);cursor:pointer;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.hand.go{transform:translate(-50%,185px) rotate(18deg)}
-.hand.return{transform:translate(-50%,-20px) rotate(-5deg)}
-.jar-area.busy .hand{pointer-events:none}
-.jar-button{border:1px solid #ffdb91;background:linear-gradient(135deg,#a51c49,#50051f);color:white;border-radius:40px;padding:15px 30px;font-size:17px;font-family:Georgia,serif;cursor:pointer;box-shadow:0 0 20px #f34d86}
-.jar-button:disabled{opacity:.6}
-.result{display:none;max-width:440px;margin:25px auto;padding:22px;border:2px solid #e8b95d;border-radius:20px;background:linear-gradient(145deg,#fff0d6,#f7d3b0);color:#64152b;box-shadow:0 0 30px #ffba5c80;animation:appear .8s ease}
+.instruction{color:#ffdcaa;margin:19px 10px}
+.stage{position:relative;width:min(440px,96vw);height:390px;margin:0 auto 8px;perspective:1000px;isolation:isolate}
+.glow{position:absolute;width:290px;height:260px;left:50%;bottom:10px;transform:translateX(-50%);background:radial-gradient(ellipse,#ffb64b55,transparent 70%);filter:blur(15px);z-index:-1}
+.jar-wrap{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:280px;height:300px;transform-style:preserve-3d}
+.jar-body{position:absolute;bottom:0;left:13px;width:254px;height:253px;border:5px solid rgba(255,230,204,.72);border-top:3px solid rgba(255,255,255,.8);border-radius:38px 38px 55px 55px;background:linear-gradient(100deg,rgba(255,255,255,.37),rgba(255,255,255,.06) 24%,rgba(255,190,190,.17) 66%,rgba(255,255,255,.28));box-shadow:inset 12px 0 20px #fff4, inset -10px 0 22px #fff2,0 18px 35px #0008,0 0 30px #ffc46b66;overflow:hidden;transform:rotateX(-2deg);z-index:2}
+.jar-body:before{content:"";position:absolute;left:17px;top:12px;width:24px;height:185px;border-radius:50%;background:linear-gradient(90deg,#fff8,transparent);filter:blur(4px)}
+.jar-neck{position:absolute;z-index:3;left:54px;top:24px;width:172px;height:30px;border:5px solid #e6bb70;border-bottom:0;border-radius:13px 13px 0 0;background:linear-gradient(90deg,#fff7,#b97b35aa,#fff5)}
+.jar-lid{position:absolute;z-index:8;left:47px;top:0;width:186px;height:34px;border:3px solid #ffe1a0;border-radius:11px;background:linear-gradient(180deg,#ffe6a7,#b77a2e 55%,#704017);box-shadow:0 5px 12px #0008,inset 0 3px 5px #fff9;transform-origin:18% 85%;transition:transform .85s cubic-bezier(.2,.8,.2,1),top .85s}
+.jar-lid:after{content:"";position:absolute;inset:5px 9px;border:1px solid #fff7;border-radius:7px}
+.jar-wrap.open .jar-lid{transform:translate(-38px,-55px) rotate(-32deg) rotateY(20deg);top:-13px}
+.jar-wrap.open .jar-neck{box-shadow:0 0 18px #ffd783aa}
+.chocolates{position:absolute;inset:42px 10px 12px;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:5px;padding-bottom:7px;overflow:hidden}
+.choco{width:43px;height:31px;border-radius:7px;display:flex;justify-content:center;align-items:center;font-size:19px;box-shadow:0 3px 5px #0008,inset 0 2px 3px #fff7;border:1px solid #ffffff55}
+.jar-label{position:absolute;z-index:5;top:112px;left:50%;transform:translateX(-50%);width:218px;padding:11px 4px;color:#ffdf99;font-size:14px;letter-spacing:1px;background:linear-gradient(135deg,#73102d,#390817);border:2px solid #e9b45b;border-radius:12px;box-shadow:0 0 14px #ffb64b;text-shadow:0 1px 3px #000}
+.hand-zone{position:absolute;z-index:10;left:50%;top:0;width:185px;height:280px;transform:translateX(-50%);pointer-events:none}
+.hand-svg{position:absolute;width:178px;height:265px;left:4px;top:0;overflow:visible;filter:drop-shadow(0 10px 7px #16030b99);transform-origin:50% 8%;transform:translateY(-12px) rotate(-5deg);transition:transform 1.05s cubic-bezier(.2,.75,.25,1)}
+.hand-svg .skin{fill:url(#skin);stroke:#a95743;stroke-width:1.3}
+.hand-svg .shade{fill:#b96755;opacity:.32}
+.hand-svg .nail{fill:url(#nail);stroke:#b96d69;stroke-width:1}
+.hand-svg .cuff{fill:url(#sleeve);stroke:#f2c66e;stroke-width:2}
+.hand-svg .cuffline{fill:none;stroke:#ffe5a3;stroke-width:2;opacity:.9}
+.hand-zone.reach .hand-svg{transform:translateY(120px) rotate(7deg) scale(.92)}
+.hand-zone.grab .hand-svg{transform:translateY(115px) rotate(13deg) scale(.9)}
+.hand-zone.return .hand-svg{transform:translateY(-5px) rotate(-4deg) scale(1)}
+.picked{position:absolute;z-index:12;left:50%;top:108px;transform:translate(-50%,-10px) scale(.3) rotate(-15deg);opacity:0;font-size:43px;filter:drop-shadow(0 4px 5px #0009);transition:all .65s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.picked.show{opacity:1;transform:translate(42px,-5px) scale(1) rotate(12deg)}
+.pick-button{border:1px solid #ffdb91;background:linear-gradient(135deg,#b32a55,#50051f);color:white;border-radius:40px;padding:15px 28px;font-size:17px;font-family:Georgia,serif;cursor:pointer;box-shadow:0 0 20px #f34d86, inset 0 1px 2px #fff5;transition:transform .2s}
+.pick-button:active{transform:scale(.97)}
+.pick-button:disabled{opacity:.6;cursor:wait}
+.result{display:none;max-width:440px;margin:23px auto;padding:22px;border:2px solid #e8b95d;border-radius:20px;background:linear-gradient(145deg,#fff0d6,#f7d3b0);color:#64152b;box-shadow:0 0 30px #ffba5c80;animation:appear .8s ease}
 .result.show{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(25px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 .result h2{font-size:25px}.result .big{font-size:65px;margin:8px}.result p{line-height:1.7}.result .love{font-size:20px;font-style:italic}
 .counter{color:#ffdda0;margin:20px;font-size:14px}
-footer{padding:30px 10px;color:#eab8c7;font-style:italic}
+footer{padding:28px 10px;color:#eab8c7;font-style:italic}
 .sparkle{position:fixed;pointer-events:none;color:#ffd56c;animation:float 4s linear infinite;z-index:-1}
 @keyframes float{0%{transform:translateY(100vh) rotate(0);opacity:0}20%{opacity:1}100%{transform:translateY(-100px) rotate(360deg);opacity:0}}
-@media(max-width:400px){.jar{width:235px}.jar-area{height:320px}.hand{font-size:75px}}
+@media(max-width:390px){.stage{height:365px}.jar-wrap{transform:translateX(-50%) scale(.91);transform-origin:bottom center}.hand-zone{transform:translateX(-50%) scale(.92);transform-origin:top center}.pick-button{font-size:15px;padding:14px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><h1>Marker & Enora ❤️</h1><p>A Little Sweetness, A Lot Of Love</p></header>
-<section class="greeting"><h2 id="greetingTitle">Good Evening! 🌹</h2><p id="greetingText">May Your Day Be As Sweet As Chocolate!</p></section>
-<p class="instruction">A Little Chocolate Surprise Is Waiting For You! 🍫<br>Tap The Hand To Pick Your Sweet Surprise.</p>
-<div class="jar-area" id="jarArea">
-  <div class="hand" id="hand" onclick="pickChocolate()" role="button" aria-label="Pick a chocolate">👩🏻‍🦰</div>
-  <div class="jar"><div class="chocolates" id="chocolates"></div></div>
+<section class="greeting"><h2 id="greetingTitle">Good Evening, Beautiful! 🌹</h2><p id="greetingText">May Your Evening Be As Warm And Sweet As This Chocolate.</p></section>
+<p class="instruction">A Little Chocolate Surprise Is Waiting For You! 🍫<br>Tap The Hand To Open The Jar And Pick Your Sweet Surprise.</p>
+
+<div class="stage">
+ <div class="glow"></div>
+ <div class="jar-wrap" id="jarWrap">
+  <div class="jar-neck"></div>
+  <div class="jar-body"><div class="chocolates" id="chocolates"></div></div>
+  <div class="jar-label">🍫 CHOCOLATE JAR 🍫</div>
+  <div class="jar-lid"></div>
+ </div>
+ <div class="hand-zone" id="handZone" aria-hidden="true">
+  <svg class="hand-svg" viewBox="0 0 190 275" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0c5"/><stop offset=".45" stop-color="#eeb99b"/><stop offset="1" stop-color="#c77d65"/></linearGradient>
+    <linearGradient id="nail" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0e8"/><stop offset="1" stop-color="#d98991"/></linearGradient>
+    <linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7b1233"/><stop offset=".5" stop-color="#d72b59"/><stop offset="1" stop-color="#4b071e"/></linearGradient>
+   </defs>
+   <!-- elegant sleeve and wrist -->
+   <path class="cuff" d="M48 0 L145 0 L139 55 Q100 72 55 52 Z"/>
+   <path class="cuffline" d="M55 39 Q99 58 139 40 M58 47 Q100 66 137 48"/>
+   <!-- palm and fingers, angled toward jar -->
+   <path class="skin" d="M66 47 Q60 34 62 19 Q64 7 73 8 Q82 9 81 22 L82 48 L88 13 Q91 2 100 5 Q109 8 105 21 L99 52 L111 22 Q116 12 124 17 Q132 22 125 34 L112 64 Q129 45 138 51 Q147 58 137 70 L119 94 Q112 110 103 125 Q91 146 69 137 Q48 128 43 111 L35 82 Q29 68 38 62 Q47 57 54 72 L64 91 L60 65 Q55 52 66 47Z"/>
+   <path class="shade" d="M67 51 Q78 64 77 91 Q72 119 91 132 Q69 142 51 119 L39 82 Q35 70 42 67 Q49 65 55 82 L65 99 L60 66Z"/>
+   <path class="skin" d="M39 83 Q24 75 17 86 Q12 95 23 105 L45 128 Q56 145 75 148 L104 139 Q116 132 108 121 Q101 111 90 119 L70 126 Q58 119 51 105Z"/>
+   <path class="nail" d="M67 13 Q73 8 78 14 L77 26 Q71 31 66 25Z"/>
+   <path class="nail" d="M92 10 Q99 6 103 13 L100 26 Q94 30 89 24Z"/>
+   <path class="nail" d="M116 22 Q123 19 126 26 L120 38 Q114 39 111 33Z"/>
+   <path class="nail" d="M132 56 Q139 54 140 61 L132 73 Q126 74 124 68Z"/>
+   <path fill="none" stroke="#b66c59" stroke-width="1.5" opacity=".55" d="M69 75 Q80 81 87 76 M91 87 Q100 91 108 84 M59 111 Q69 117 79 111"/>
+   <!-- delicate bracelet -->
+   <path fill="none" stroke="#f6d17c" stroke-width="3" d="M54 48 Q96 68 139 48"/>
+   <circle cx="99" cy="62" r="5" fill="#ffe8a4" stroke="#bb812f" stroke-width="1"/>
+  </svg>
+ </div>
+ <div class="picked" id="picked">🍫</div>
 </div>
-<button class="jar-button" id="pickButton" onclick="pickChocolate()">🍫 PICK YOUR CHOCOLATE ❤️</button>
+
+<button class="pick-button" id="pickButton" onclick="pickChocolate()">🍫 PICK YOUR CHOCOLATE ❤️</button>
 <div class="result" id="result" aria-live="polite">
-  <div class="big" id="chocoEmoji">🍫</div><h2 id="chocoName"></h2><h3 id="chocoFlavor"></h3>
-  <p id="chocoMessage"></p><p class="love" id="chocoGreeting"></p><p><b>With Love, Marker ❤️</b></p>
+ <div class="big" id="chocoEmoji">🍫</div><h2 id="chocoName"></h2><h3 id="chocoFlavor"></h3>
+ <p id="chocoMessage"></p><p class="love" id="chocoGreeting"></p><p><b>With Love, Marker ❤️</b></p>
 </div>
 <div class="counter" id="counter">20 Sweet Surprises Are Waiting For You!</div>
 <footer>Made With Love ❤️<br>Marker & Enora</footer>
+
 <script>
 const chocolates=[
 {name:"Ferrero Rocher",flavor:"Hazelnut & Golden Chocolate",emoji:"🍬",color:"#bd842b",message:"Some People Are Like Golden Treasures. Rare, Precious And Impossible To Replace. ✨"},
@@ -99,22 +150,34 @@ function pickChocolate(){
  if(busy)return;
  if(seen.length>=20){seen=[];localStorage.setItem("enoraChocolateSeen","[]");}
  busy=true;
- const button=document.getElementById("pickButton"),hand=document.getElementById("hand"),result=document.getElementById("result");
- button.disabled=true;result.classList.remove("show");hand.classList.remove("return");hand.classList.add("go");
+ const button=document.getElementById("pickButton"),hand=document.getElementById("handZone"),jar=document.getElementById("jarWrap"),picked=document.getElementById("picked"),result=document.getElementById("result");
+ button.disabled=true;result.classList.remove("show");picked.classList.remove("show");
+ jar.classList.add("open");
+ setTimeout(()=>hand.classList.add("reach"),450);
+ setTimeout(()=>hand.classList.add("grab"),1050);
  setTimeout(()=>{
   const available=chocolates.map((c,i)=>i).filter(i=>!seen.includes(i));
   const selected=available[Math.floor(Math.random()*available.length)];
   const c=chocolates[selected];seen.push(selected);
   localStorage.setItem("enoraChocolateSeen",JSON.stringify(seen));
-  hand.classList.remove("go");hand.classList.add("return");
   document.getElementById("chocoEmoji").textContent=c.emoji;
   document.getElementById("chocoName").textContent=c.name;
   document.getElementById("chocoFlavor").textContent=c.flavor;
   document.getElementById("chocoMessage").textContent=c.message;
   document.getElementById("chocoGreeting").textContent="“"+randomGreeting()+"”";
+  picked.textContent=c.emoji;
+  hand.classList.remove("reach");hand.classList.add("return");
+  picked.classList.add("show");
   updateGreeting();updateCounter();
-  setTimeout(()=>{result.classList.add("show");result.scrollIntoView({behavior:"smooth",block:"center"});busy=false;button.disabled=false;},800);
- },1000);
+  setTimeout(()=>{
+   jar.classList.remove("open");
+   setTimeout(()=>{
+    result.classList.add("show");
+    result.scrollIntoView({behavior:"smooth",block:"center"});
+    busy=false;button.disabled=false;
+   },500);
+  },850);
+ },1650);
 }
 function randomGreeting(){
  const messages=["You Deserve A Beautiful Smile Today! ❤️","Sending You A Little Happiness! 🌸","Keep Smiling, You Make The World Sweeter! 💕","A Sweet Surprise Just For You! 🍫","May Your Heart Always Stay Happy! ✨"];
